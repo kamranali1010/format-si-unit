@@ -1,4 +1,5 @@
 import { getSiPrefixMultiplier } from "./get-si-prefix-multiplier"
+import { normalizeRkmNotation } from "./normalize-rkm-notation"
 
 export type BaseTscircuitUnit =
   | "ms"
@@ -266,14 +267,15 @@ export function parseAndConvertSiUnit(
       },
     }
   }
-  const reversedInputString = v.toString().split("").reverse().join("")
+  const normalizedInput = normalizeRkmNotation(v)
+  const reversedInputString = normalizedInput.split("").reverse().join("")
   const unitReversed = reversedInputString.match(/[^\d\s]+/)?.[0]
   if (!unitReversed) {
     throw new Error(`Could not determine unit: "${v}"`)
   }
   const unit = unitReversed.split("").reverse().join("")
 
-  const numberPart = v.slice(0, -unit.length)
+  const numberPart = normalizedInput.slice(0, -unit.length)
   const bareSiPrefixMultiplier = getSiPrefixMultiplier(unit)
   if (unitOfValue && bareSiPrefixMultiplier != null) {
     return {
