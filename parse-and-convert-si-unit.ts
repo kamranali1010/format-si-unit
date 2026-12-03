@@ -46,6 +46,7 @@ const unitMappings: Record<
       mOhm: 1e-3,
       milliohm: 1e-3,
       Ω: 1,
+      R: 1,
       ohm: 1,
       Ohm: 1,
       kΩ: 1e3,
@@ -243,9 +244,12 @@ export function parseAndConvertSiUnit(
 } {
   if (v === undefined || v === null)
     return { parsedUnit: null, unitOfValue: null, value: null }
-  if (typeof v === "string" && v.match(/^-?[\d.]+$/))
+  if (
+    typeof v === "string" &&
+    /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(v.trim())
+  )
     return {
-      value: Number.parseFloat(v),
+      value: Number.parseFloat(v.trim()),
       parsedUnit: null,
       unitOfValue: null,
     }
@@ -267,15 +271,23 @@ export function parseAndConvertSiUnit(
       },
     }
   }
-  const normalizedInput = normalizeRkmNotation(v)
-  const reversedInputString = normalizedInput.split("").reverse().join("")
-  const unitReversed = reversedInputString.match(/[^\d\s]+/)?.[0]
-  if (!unitReversed) {
-    throw new Error(`Could not determine unit: "${v}"`)
+  const normalizedInput = normalizeRkmNotation(v).trim()
+  const match = normalizedInput.match(
+    /^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*([^\d\s]+)$/,
+  )
+  if (!match) {
+    throw new Error(`Could not parse SI unit value: "${v}"`)
   }
-  const unit = unitReversed.split("").reverse().join("")
+  const [, numberPart, unit] = match
 
-  const numberPart = normalizedInput.slice(0, -unit.length)
+  if (/^meg$/i.test(unit)) {
+    return {
+      parsedUnit: null,
+      unitOfValue: unitOfValue ?? null,
+      value: Number.parseFloat(numberPart) * 1e6,
+    }
+  }
+
   const bareSiPrefixMultiplier = getSiPrefixMultiplier(unit)
   if (unitOfValue && bareSiPrefixMultiplier != null) {
     return {

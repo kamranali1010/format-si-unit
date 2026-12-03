@@ -17,7 +17,9 @@ export function parseSiUnit(value?: string | null): number | undefined {
   const trimmed = value.trim()
   if (trimmed === "") return undefined
 
-  const normalized = normalizeRkmNotation(trimmed, { unitlessR: true })
+  const normalized = normalizeRkmNotation(trimmed, {
+    unitlessUnityRadix: true,
+  })
   const match = normalized.match(SI_UNIT_PATTERN)
   if (!match) return Number.NaN
 
