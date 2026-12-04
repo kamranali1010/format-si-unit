@@ -289,11 +289,23 @@ export function parseAndConvertSiUnit(
     }
   }
 
-  if (/^meg(?:Ω|ohm)$/i.test(unit)) {
-    return {
-      parsedUnit: unit,
-      unitOfValue: "Ω",
-      value: Number.parseFloat(numberPart) * 1e6,
+  const megUnitMatch = unit.match(/^meg(.+)$/i)
+  if (megUnitMatch) {
+    const rest = megUnitMatch[1]!
+    if (/^ohm$/i.test(rest)) {
+      return {
+        parsedUnit: unit,
+        unitOfValue: "Ω",
+        value: Number.parseFloat(numberPart) * 1e6,
+      }
+    }
+    if (unitMappingAndVariantSuffixes.has(rest)) {
+      const { baseUnit, conversionFactor } = getBaseTscircuitUnit(rest)
+      return {
+        parsedUnit: unit,
+        unitOfValue: baseUnit,
+        value: Number.parseFloat(numberPart) * 1e6 * conversionFactor,
+      }
     }
   }
 

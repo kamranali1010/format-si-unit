@@ -132,6 +132,31 @@ describe("IEC 60062 RKM notation and SI edge cases", () => {
       unitOfValue: "Ω",
       value: 1e6,
     })
+    expect(parseAndConvertSiUnit("1megHz")).toEqual({
+      parsedUnit: "megHz",
+      unitOfValue: "Hz",
+      value: 1e6,
+    })
+    expect(parseAndConvertSiUnit("1MEGHz")).toEqual({
+      parsedUnit: "MEGHz",
+      unitOfValue: "Hz",
+      value: 1e6,
+    })
+    expect(parseAndConvertSiUnit("1megF")).toEqual({
+      parsedUnit: "megF",
+      unitOfValue: "F",
+      value: 1e6,
+    })
+    expect(parseAndConvertSiUnit("1megV")).toEqual({
+      parsedUnit: "megV",
+      unitOfValue: "V",
+      value: 1e6,
+    })
+    expect(parseAndConvertSiUnit("1megA")).toEqual({
+      parsedUnit: "megA",
+      unitOfValue: "A",
+      value: 1e6,
+    })
 
     expect(parseAndConvertSiUnit("1e-6")).toEqual({
       parsedUnit: null,
