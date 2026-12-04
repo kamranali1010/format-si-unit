@@ -1,5 +1,5 @@
 const RKM_PATTERN =
-  /^([+-]?)(\d*)(T|G|M|K|k|m|µ|μ|u|n|p|f|R|r|Ω|V|v|A|a|H|h|F)(\d+)([a-zA-ZΩµμ]*)$/
+  /^([+-]?)(\d*)(T|G|M|K|k|m|µ|μ|u|n|p|f|R|r|Ω|V|v|A|a|H|h|F)(\d+)\s*([a-zA-ZΩµμ]*)$/
 
 const UNITY_RADIX_UNIT_MAP: Record<string, string> = {
   R: "Ω",

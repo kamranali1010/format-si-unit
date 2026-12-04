@@ -49,6 +49,26 @@ describe("IEC 60062 RKM notation and SI edge cases", () => {
       unitOfValue: "Ω",
       value: 1,
     })
+    expect(parseAndConvertSiUnit("100r")).toEqual({
+      parsedUnit: "r",
+      unitOfValue: "Ω",
+      value: 100,
+    })
+    expect(parseAndConvertSiUnit("1r")).toEqual({
+      parsedUnit: "r",
+      unitOfValue: "Ω",
+      value: 1,
+    })
+    expect(parseAndConvertSiUnit("4k7 Ω")).toEqual({
+      parsedUnit: "kΩ",
+      unitOfValue: "Ω",
+      value: 4700,
+    })
+    expect(parseAndConvertSiUnit("4k7 ohm")).toEqual({
+      parsedUnit: "kohm",
+      unitOfValue: "Ω",
+      value: 4700,
+    })
   })
 
   test("parseAndConvertSiUnit parses unity radix letters (V, A, H, uppercase F) while keeping lowercase f as femto", () => {
@@ -97,6 +117,21 @@ describe("IEC 60062 RKM notation and SI edge cases", () => {
     expect(parseAndConvertSiUnit("1meg", "Ω").value).toBe(1e6)
     expect(parseAndConvertSiUnit("1Meg", "Ω").value).toBe(1e6)
     expect(parseAndConvertSiUnit("10MEG", "Ω").value).toBe(1e7)
+    expect(parseAndConvertSiUnit("1megΩ")).toEqual({
+      parsedUnit: "megΩ",
+      unitOfValue: "Ω",
+      value: 1e6,
+    })
+    expect(parseAndConvertSiUnit("1MEGΩ")).toEqual({
+      parsedUnit: "MEGΩ",
+      unitOfValue: "Ω",
+      value: 1e6,
+    })
+    expect(parseAndConvertSiUnit("1MEGohm", "Ω")).toEqual({
+      parsedUnit: "MEGohm",
+      unitOfValue: "Ω",
+      value: 1e6,
+    })
 
     expect(parseAndConvertSiUnit("1e-6")).toEqual({
       parsedUnit: null,

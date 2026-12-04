@@ -47,6 +47,7 @@ const unitMappings: Record<
       milliohm: 1e-3,
       Ω: 1,
       R: 1,
+      r: 1,
       ohm: 1,
       Ohm: 1,
       kΩ: 1e3,
@@ -284,6 +285,14 @@ export function parseAndConvertSiUnit(
     return {
       parsedUnit: null,
       unitOfValue: unitOfValue ?? null,
+      value: Number.parseFloat(numberPart) * 1e6,
+    }
+  }
+
+  if (/^meg(?:Ω|ohm)$/i.test(unit)) {
+    return {
+      parsedUnit: unit,
+      unitOfValue: "Ω",
       value: Number.parseFloat(numberPart) * 1e6,
     }
   }
