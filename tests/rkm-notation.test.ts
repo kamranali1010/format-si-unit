@@ -169,6 +169,10 @@ describe("IEC 60062 RKM notation and SI edge cases", () => {
     expect(() => parseAndConvertSiUnit("10k 1%")).toThrow()
     expect(() => parseAndConvertSiUnit("100n 50V")).toThrow()
     expect(() => parseAndConvertSiUnit("4k7k")).toThrow()
+    expect(() => parseAndConvertSiUnit("1megkΩ")).toThrow()
+    expect(() => parseAndConvertSiUnit("1megpF")).toThrow()
+    expect(() => parseAndConvertSiUnit("1megkHz")).toThrow()
+    expect(() => parseAndConvertSiUnit("1megmeg")).toThrow()
   })
 
   test("parseSiUnit parses RKM notation without breaking scientific notation", () => {

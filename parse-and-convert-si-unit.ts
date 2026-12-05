@@ -174,6 +174,8 @@ const unitMappings: Record<
   },
 }
 
+const MEG_BASE_UNITS = new Set(["Ω", "R", "r", "F", "H", "Hz", "V", "A"])
+
 const unitMappingAndVariantSuffixes = new Set<string>()
 for (const [baseUnit, info] of Object.entries(unitMappings)) {
   unitMappingAndVariantSuffixes.add(baseUnit)
@@ -299,14 +301,16 @@ export function parseAndConvertSiUnit(
         value: Number.parseFloat(numberPart) * 1e6,
       }
     }
-    if (unitMappingAndVariantSuffixes.has(rest)) {
-      const { baseUnit, conversionFactor } = getBaseTscircuitUnit(rest)
+    // `meg` is the multiplier, so only an unprefixed electrical unit may follow
+    if (MEG_BASE_UNITS.has(rest)) {
+      const { baseUnit } = getBaseTscircuitUnit(rest)
       return {
         parsedUnit: unit,
         unitOfValue: baseUnit,
-        value: Number.parseFloat(numberPart) * 1e6 * conversionFactor,
+        value: Number.parseFloat(numberPart) * 1e6,
       }
     }
+    throw new Error(`Could not parse SI unit value: "${v}"`)
   }
 
   const bareSiPrefixMultiplier = getSiPrefixMultiplier(unit)
